@@ -230,6 +230,7 @@ public:
         this->connect(this, "clearChannels", _display, "clearChannels");
         this->connect(_display, "frequencySelected", this, "frequencySelected");
         this->connect(_display, "relativeFrequencySelected", this, "relativeFrequencySelected");
+        this->connect(_display, "levelSelected", this, "levelSelected");
 
         //connect to the internal snooper block
         this->connect(this, "setDisplayRate", _trigger, "setEventRate");

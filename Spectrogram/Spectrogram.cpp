@@ -210,6 +210,8 @@ public:
         this->connect(this, "setColorMap", _display, "setColorMap");
         this->connect(_display, "frequencySelected", this, "frequencySelected");
         this->connect(_display, "relativeFrequencySelected", this, "relativeFrequencySelected");
+        this->connect(_display, "timeSelected", this, "timeSelected");
+        this->connect(_display, "levelSelected", this, "levelSelected");
 
         //connect to the internal snooper block
         this->connect(_display, "updateRateChanged", _trigger, "setEventRate");

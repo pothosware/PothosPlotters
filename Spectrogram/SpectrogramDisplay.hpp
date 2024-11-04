@@ -151,6 +151,7 @@ private:
     double _centerFreqWoAxisUnits;
     size_t _numBins;
     double _timeSpan;
+    double _timeSpanWoAxisUnits;
     double _refLevel;
     double _dynRange;
     double _fullScale;

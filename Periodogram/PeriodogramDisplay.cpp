@@ -58,6 +58,7 @@ PeriodogramDisplay::PeriodogramDisplay(void):
     this->registerSlot("clearChannels");
     this->registerSignal("frequencySelected");
     this->registerSignal("relativeFrequencySelected");
+    this->registerSignal("levelSelected");
     this->setupInput(0);
 
     //layout
@@ -230,6 +231,8 @@ void PeriodogramDisplay::handlePickerSelected(const QPointF &p)
     const double freq = p.x()*_sampleRate/_sampleRateWoAxisUnits;
     this->emitSignal("frequencySelected", freq);
     this->emitSignal("relativeFrequencySelected", freq - _centerFreq);
+    const double level = p.y();
+    this->emitSignal("levelSelected", level);
 }
 
 void PeriodogramDisplay::handleLegendChecked(const QVariant &itemInfo, bool on, int)
